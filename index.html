@@ -1,1726 +1,380 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Minh An - QA Engineer & IT Business Analyst Portfolio</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="https://drive.google.com/thumbnail?id=1vAyy4ozNHFdCYJngfGKe6cVcO-mV74Nh">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
-  <style id="app-style">
-    :root {
-      --primary-color: #4a6fa5;
-      --secondary-color: #334e68;
-      --accent-color: #4caf93;
-      --text-color: #333;
-      --light-bg: #f8f9fa;
-      --dark-bg: #243b53;
-      --border-radius: 8px;
-      --font-family-sans: 'Poppins', sans-serif;
-      --font-family-serif: 'Merriweather', serif;
-      --transition: all 0.3s ease;
-    }
-
-    body {
-      font-family: var(--font-family-sans);
-      color: var(--text-color);
-      position: relative;
-      scroll-behavior: smooth;
-      overflow-x: hidden;
-    }
-
-    body.serif-font {
-      font-family: var(--font-family-serif);
-    }
-
-    body.professional-theme {
-      --primary-color: #2c3e50;
-      --secondary-color: #34495e;
-      --accent-color: #3498db;
-    }
-
-    .navbar {
-      transition: var(--transition);
-      background-color: rgba(255, 255, 255, 0.95);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    }
-
-    .navbar-brand {
-      font-weight: 700;
-      color: var(--primary-color);
-      letter-spacing: 0.5px;
-    }
-
-    .nav-link {
-      font-weight: 500;
-      color: var(--text-color);
-      margin: 0 10px;
-      position: relative;
-    }
-
-    .nav-link:hover, .nav-link:focus {
-      color: var(--primary-color);
-    }
-
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      width: 0;
-      height: 2px;
-      bottom: -2px;
-      left: 0;
-      background-color: var(--primary-color);
-      transition: var(--transition);
-    }
-
-    .nav-link:hover::after, .nav-link.active::after {
-      width: 100%;
-    }
-
-    #hero {
-      background: linear-gradient(135deg, rgba(74, 111, 165, 0.1) 0%, rgba(76, 175, 147, 0.1) 100%);
-      padding: 120px 0 80px;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-    }
-
-    .hero-img-container {
-      position: relative;
-      border-radius: 50%;
-      overflow: hidden;
-      width: 300px;
-      height: 300px;
-      margin: 0 auto;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-      border: 5px solid #fff;
-    }
-
-    .hero-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .hero-content h1 {
-      font-weight: 700;
-      font-size: 3rem;
-      margin-bottom: 20px;
-      color: var(--secondary-color);
-    }
-
-    .typed-text {
-      color: var(--accent-color);
-    }
-
-    .hero-content p {
-      font-size: 1.2rem;
-      line-height: 1.8;
-      margin-bottom: 30px;
-      color: var(--text-color);
-    }
-
-    .btn-custom {
-      background-color: var(--primary-color);
-      color: white;
-      padding: 12px 30px;
-      border-radius: var(--border-radius);
-      font-weight: 600;
-      transition: var(--transition);
-      border: none;
-    }
-
-    .btn-custom:hover {
-      background-color: var(--secondary-color);
-      transform: translateY(-3px);
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-    }
-
-    .social-links a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background-color: var(--primary-color);
-      color: white;
-      margin: 0 5px;
-      transition: var(--transition);
-    }
-
-    .social-links a:hover {
-      background-color: var(--accent-color);
-      transform: translateY(-3px);
-    }
-
-    .section-heading {
-      margin-bottom: 50px;
-      position: relative;
-    }
-
-    .section-heading h2 {
-      font-weight: 700;
-      color: var(--secondary-color);
-      position: relative;
-      display: inline-block;
-    }
-
-    .section-heading h2:after {
-      content: '';
-      position: absolute;
-      width: 50%;
-      height: 3px;
-      background-color: var(--accent-color);
-      bottom: -15px;
-      left: 0;
-    }
-
-    .section-padding {
-      padding: 100px 0;
-    }
-
-    .bg-light-section {
-      background-color: var(--light-bg);
-    }
-
-    .skill-item {
-      background-color: white;
-      padding: 25px;
-      border-radius: var(--border-radius);
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-      transition: var(--transition);
-      height: 100%;
-    }
-
-    .skill-item:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-    }
-
-    .skill-icon {
-      width: 60px;
-      height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: rgba(74, 111, 165, 0.1);
-      border-radius: 50%;
-      margin-bottom: 20px;
-    }
-
-    .skill-icon i {
-      font-size: 24px;
-      color: var(--primary-color);
-    }
-
-    .skill-title {
-      font-weight: 600;
-      margin-bottom: 15px;
-      color: var(--secondary-color);
-    }
-
-    .project-card {
-      position: relative;
-      border-radius: var(--border-radius);
-      overflow: hidden;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-      transition: var(--transition);
-      margin-bottom: 30px;
-    }
-
-    .project-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    }
-
-    .project-img {
-      height: 200px;
-      width: 100%;
-      object-fit: cover;
-    }
-
-    .project-content {
-      padding: 25px;
-      background-color: white;
-    }
-
-    .project-title {
-      font-weight: 600;
-      margin-bottom: 10px;
-      color: var(--secondary-color);
-    }
-
-    .project-tag {
-      display: inline-block;
-      background-color: rgba(74, 111, 165, 0.1);
-      color: var(--primary-color);
-      padding: 5px 10px;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      margin-right: 5px;
-      margin-bottom: 5px;
-    }
-
-    .project-modal .modal-content {
-      border-radius: var(--border-radius);
-      overflow: hidden;
-    }
-
-    .project-modal .modal-header {
-      background-color: var(--primary-color);
-      color: white;
-    }
-
-    .project-modal .btn-close {
-      color: white;
-      background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath d='M.293.293a1 1 0 011.414 0L8 6.586 14.293.293a1 1 0 111.414 1.414L9.414 8l6.293 6.293a1 1 0 01-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 01-1.414-1.414L6.586 8 .293 1.707a1 1 0 010-1.414z'/%3e%3c/svg%3e") center/1em auto no-repeat;
-    }
-
-    .timeline {
-      position: relative;
-    }
-
-    .timeline:before {
-      content: '';
-      position: absolute;
-      width: 3px;
-      background-color: var(--primary-color);
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
-    .timeline-item {
-      padding: 20px 40px;
-      position: relative;
-      width: 50%;
-    }
-
-    .timeline-item:nth-child(odd) {
-      left: 0;
-      text-align: right;
-    }
-
-    .timeline-item:nth-child(even) {
-      left: 50%;
-    }
-
-    .timeline-content {
-      padding: 30px;
-      background-color: white;
-      position: relative;
-      border-radius: var(--border-radius);
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-    }
-
-    .timeline-item:nth-child(odd) .timeline-content:before {
-      content: '';
-      position: absolute;
-      border: 10px solid transparent;
-      border-left-color: white;
-      right: -20px;
-      top: 30px;
-    }
-
-    .timeline-item:nth-child(even) .timeline-content:before {
-      content: '';
-      position: absolute;
-      border: 10px solid transparent;
-      border-right-color: white;
-      left: -20px;
-      top: 30px;
-    }
-
-    .timeline-dot {
-      width: 20px;
-      height: 20px;
-      background-color: var(--accent-color);
-      border-radius: 50%;
-      position: absolute;
-      top: 40px;
-      left: 50%;
-      transform: translateX(-50%);
-      border: 4px solid white;
-    }
-
-    .timeline-date {
-      display: inline-block;
-      color: white;
-      background-color: var(--accent-color);
-      padding: 5px 15px;
-      border-radius: 20px;
-      font-size: 0.9rem;
-      margin-bottom: 15px;
-    }
-
-    .timeline-title {
-      font-weight: 600;
-      margin-bottom: 10px;
-      color: var(--secondary-color);
-    }
-
-    .timeline-company {
-      font-style: italic;
-      color: var(--primary-color);
-      margin-bottom: 15px;
-    }
-
-    .cert-item {
-      display: flex;
-      align-items: center;
-      margin-bottom: 30px;
-      padding: 20px;
-      background-color: white;
-      border-radius: var(--border-radius);
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-      transition: var(--transition);
-    }
-
-    .cert-item:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-    }
-
-    .cert-icon {
-      width: 60px;
-      height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: rgba(74, 111, 165, 0.1);
-      border-radius: 50%;
-      margin-right: 20px;
-    }
-
-    .cert-icon i {
-      font-size: 24px;
-      color: var(--primary-color);
-    }
-
-    .cert-info {
-      flex: 1;
-    }
-
-    .cert-title {
-      font-weight: 600;
-      margin-bottom: 5px;
-      color: var(--secondary-color);
-    }
-
-    .cert-issuer {
-      color: var(--primary-color);
-      margin-bottom: 5px;
-    }
-
-    .cert-date {
-      font-size: 0.9rem;
-      color: #777;
-    }
-
-    .contact-form-container {
-      background-color: white;
-      padding: 40px;
-      border-radius: var(--border-radius);
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-    }
-
-    .form-control {
-      padding: 12px 20px;
-      border-radius: var(--border-radius);
-      border: 1px solid #e2e8f0;
-      margin-bottom: 20px;
-    }
-
-    .form-control:focus {
-      border-color: var(--accent-color);
-      box-shadow: 0 0 0 0.2rem rgba(76, 175, 147, 0.25);
-    }
-
-    .form-label {
-      font-weight: 500;
-      margin-bottom: 10px;
-      color: var(--secondary-color);
-    }
-
-    .contact-info {
-      margin-top: 30px;
-    }
-
-    .contact-info-item {
-      display: flex;
-      margin-bottom: 20px;
-    }
-
-    .contact-icon {
-      width: 50px;
-      height: 50px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: rgba(74, 111, 165, 0.1);
-      border-radius: 50%;
-      margin-right: 15px;
-    }
-
-    .contact-icon i {
-      font-size: 20px;
-      color: var(--primary-color);
-    }
-
-    .draft-indicator {
-      font-size: 0.8rem;
-      color: #6c757d;
-      font-style: italic;
-    }
-
-    .alert-success {
-      background-color: #d4edda;
-      color: #155724;
-      border-color: #c3e6cb;
-      padding: 15px;
-      border-radius: var(--border-radius);
-      margin-bottom: 20px;
-    }
-
-    .alert-danger {
-      background-color: #f8d7da;
-      color: #721c24;
-      border-color: #f5c6cb;
-      padding: 15px;
-      border-radius: var(--border-radius);
-      margin-bottom: 20px;
-    }
-
-    .spinner-border {
-      color: var(--primary-color);
-    }
-
-    footer {
-      background-color: var(--dark-bg);
-      padding: 60px 0 30px;
-      color: white;
-    }
-
-    .footer-heading {
-      font-weight: 600;
-      color: white;
-      margin-bottom: 25px;
-    }
-
-    .footer-link {
-      color: rgba(255, 255, 255, 0.7);
-      transition: var(--transition);
-      text-decoration: none;
-      display: block;
-      margin-bottom: 10px;
-    }
-
-    .footer-link:hover {
-      color: white;
-      transform: translateX(5px);
-    }
-
-    .footer-bottom {
-      margin-top: 40px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .theme-switcher {
-      display: flex;
-      gap: 10px;
-    }
-
-    .theme-btn, .font-btn {
-      background-color: rgba(255, 255, 255, 0.1);
-      border: none;
-      color: white;
-      padding: 8px 15px;
-      border-radius: var(--border-radius);
-      font-size: 0.9rem;
-      transition: var(--transition);
-    }
-
-    .theme-btn:hover, .font-btn:hover,
-    .theme-btn.active, .font-btn.active {
-      background-color: var(--accent-color);
-    }
-
-    @media (max-width: 991px) {
-      .hero-content {
-        text-align: center;
-      }
-      
-      #hero {
-        padding: 100px 0 60px;
-      }
-      
-      .hero-img-container {
-        margin-bottom: 40px;
-        width: 250px;
-        height: 250px;
-      }
-      
-      .timeline:before {
-        left: 40px;
-      }
-      
-      .timeline-item {
-        width: 100%;
-        padding-left: 80px;
-        padding-right: 15px;
-      }
-      
-      .timeline-item:nth-child(odd) {
-        text-align: left;
-      }
-      
-      .timeline-item:nth-child(even) {
-        left: 0;
-      }
-      
-      .timeline-dot {
-        left: 40px;
-      }
-      
-      .timeline-item:nth-child(odd) .timeline-content:before {
-        left: -20px;
-        right: auto;
-        border-right-color: white;
-        border-left-color: transparent;
-      }
-    }
-
-    @media (max-width: 767px) {
-      .hero-content h1 {
-        font-size: 2.5rem;
-      }
-      
-      .section-padding {
-        padding: 70px 0;
-      }
-      
-      .cert-item {
-        flex-direction: column;
-        text-align: center;
-      }
-      
-      .cert-icon {
-        margin-bottom: 15px;
-        margin-right: 0;
-      }
-    }
-    
-    @keyframes fade-up {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    
-    .animate-fade-up {
-      animation: fade-up 0.6s ease forwards;
-    }
-    
-    .back-to-top {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      width: 40px;
-      height: 40px;
-      background-color: var(--primary-color);
-      color: white;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      visibility: hidden;
-      transition: var(--transition);
-      z-index: 999;
-    }
-    
-    .back-to-top.visible {
-      opacity: 1;
-      visibility: visible;
-    }
-    
-    .back-to-top:hover {
-      background-color: var(--secondary-color);
-      transform: translateY(-3px);
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hàng Minh An (Hang Minh An) | QA Engineer in Ho Chi Minh City</title>
+<meta name="description" content="Portfolio of Hàng Minh An (Hang Minh An), QA Engineer in Ho Chi Minh City with 4+ years in test automation, Playwright, CodeceptJS, API testing and AI-assisted testing.">
+<meta name="author" content="Hàng Minh An">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Hàng Minh An (Hang Minh An) | QA Engineer in Ho Chi Minh City">
+<meta property="og:description" content="Portfolio of Hàng Minh An (Hang Minh An), QA Engineer in Ho Chi Minh City with 4+ years in test automation, Playwright, CodeceptJS, API testing and AI-assisted testing.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Hàng Minh An","alternateName":"Hang Minh An","jobTitle":"QA Engineer","email":"mailto:hangminhan12@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Ho Chi Minh City","addressCountry":"VN"},"alumniOf":"Sai Gon University","worksFor":{"@type":"Organization","name":"THK Holdings Vietnam"},"knowsAbout":["Software testing","Test automation","Playwright","CodeceptJS","Cypress","Robot Framework","API testing","SQL","AI-assisted testing"]}}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="https://drive.google.com/thumbnail?id=1vAyy4ozNHFdCYJngfGKe6cVcO-mV74Nh">
+<style>
+:root{--bg:#f2f5fa;--card:#fff;--ink:#101d36;--mute:#50607c;--line:#d5ddea;--blue:#2449d8;--on:#fff;--pass:#0f7a55;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1526;--card:#16213a;--ink:#e8eefb;--mute:#a2b0cc;--line:#2a3857;--blue:#8aa4ff;--on:#0d1526;--pass:#4fd6a2;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1526;--card:#16213a;--ink:#e8eefb;--mute:#a2b0cc;--line:#2a3857;--blue:#8aa4ff;--on:#0d1526;--pass:#4fd6a2;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.65 'Instrument Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1}
+h1{font-size:clamp(2.8rem,8vw,5.4rem);font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:24px}
+h3{font-size:1.25rem;margin-bottom:4px}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;padding-block:14px}
+nav a{color:var(--ink);text-decoration:none;font-weight:600}
+nav a:hover{color:var(--blue)}
+#bar{height:3px;background:var(--pass);width:0}
+section{padding-block:64px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.role{font-size:1.3rem;margin:18px 0 12px;color:var(--blue);font-weight:600;min-height:2.2em}
+.lead{color:var(--mute);max-width:56ch}
+.btn{display:inline-block;margin:22px 10px 0 0;padding:11px 22px;border-radius:8px;border:2px solid var(--blue);background:var(--blue);color:var(--on);font:600 1rem 'Instrument Sans',sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.alt{background:none;color:var(--blue)}
+.run{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 24px 60px -30px var(--blue);transition:transform .15s}
+.run header{display:flex;justify-content:space-between;font-weight:600;margin-bottom:10px}
+.run ul{list-style:none;min-height:220px}
+.run li{padding:7px 0;border-top:1px solid var(--line);animation:in .4s}
+.run li::before{content:"✓";color:var(--pass);font-weight:800;margin-right:10px}
+.meter{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:12px}
+.meter i{display:block;height:100%;width:0;background:var(--pass);transition:width .4s}
+@keyframes in{from{opacity:0;transform:translateX(-14px)}}
+.stats{display:flex;flex-wrap:wrap;gap:16px 48px;border-block:1px solid var(--line);padding-block:24px}
+.stats b{display:block;font:800 2.4rem 'Bricolage Grotesque',sans-serif;color:var(--blue)}
+.tabs,.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:30px;padding:7px 16px;font:inherit;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.tags{margin-top:22px}
+.tags span{padding:10px 16px;background:var(--card);border:1px solid var(--line);border-radius:8px;transition:opacity .3s,transform .3s,border-color .3s}
+.tags span.off{opacity:.22;transform:scale(.93)}
+.tags span:hover{border-color:var(--blue);transform:translateY(-3px)}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.flow button{border:0;border-top:5px solid var(--line);background:var(--card);color:var(--ink);padding:16px 10px;font:600 .95rem 'Instrument Sans',sans-serif;cursor:pointer;transition:border-color .3s,transform .3s}
+.flow button[aria-pressed=true]{border-color:var(--pass);transform:translateY(-6px)}
+#detail{margin-top:20px;font-size:1.1rem;min-height:3.4em}
+.job{display:grid;grid-template-columns:230px 1fr;gap:24px;padding:28px 0;border-top:1px solid var(--line)}
+.job ul{padding-left:18px;margin-top:10px}
+.job li{margin-bottom:8px}
+.when{color:var(--mute);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}
+.reveal.show{opacity:1;transform:none}
+footer{padding-block:64px;text-align:center;border-top:1px solid var(--line)}
+@media(max-width:760px){.hero,.job,.two{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.job{gap:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-  <!-- Navigation -->
-  <nav class="navbar navbar-expand-lg fixed-top">
-    <div class="container">
-      <a class="navbar-brand" href="#hero">Minh An</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-        <i class="fas fa-bars"></i>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item">
-            <a class="nav-link active" href="#hero">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#skills">Skills</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#projects">Projects</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#experience">Experience</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#certifications">Certifications</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#contact">Contact</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Hero Section -->
-  <section id="hero">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-5 mb-4 mb-lg-0">
-          <div class="hero-img-container" data-aos="fade-right">
-            <img src="https://drive.google.com/thumbnail?id=1ac46Pd2p6WGdaTxui6IhSHEWEhELa3Td" alt="Minh An" class="hero-img">
-          </div>
-        </div>
-        <div class="col-lg-7">
-          <div class="hero-content" data-aos="fade-left">
-            <h1>Hi, I'm Minh An</h1>
-            <h2 class="mb-4">
-              <span class="typed-text">QA Engineer & IT Business Analyst</span>
-            </h2>
-            <p>I bridge the gap between technical requirements and business needs with over 3+ years of experience in quality assurance and business analysis. My expertise lies in ensuring software meets both technical standards and user expectations through comprehensive testing strategies and clear requirement documentation.</p>
-            <div class="d-flex flex-wrap gap-3 mt-4">
-              <a href="#contact" class="btn btn-custom">Get In Touch</a>
-              <a href="#projects" class="btn btn-outline-secondary">View My Work</a>
-            </div>
-            <div class="social-links mt-4">
-              <a href="javascript:void(0)" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-              <a href="https://github.com/ISFLA5H" aria-label="GitHub"><i class="fab fa-github"></i></a>
-              <a href="javascript:void(0)" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-              <a href="mailto:minhan24122018@gmail.com" aria-label="Email"><i class="far fa-envelope"></i></a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Skills Section -->
-  <section id="skills" class="section-padding bg-light-section">
-    <div class="container">
-      <div class="section-heading text-center" data-aos="fade-up">
-        <h2>My Skills & Expertise</h2>
-      </div>
-      <div class="row">
-        <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
-          <div class="skill-item">
-            <div class="skill-icon">
-              <i class="fas fa-bug"></i>
-            </div>
-            <h3 class="skill-title">Test Automation</h3>
-            <p>Expert in creating and maintaining automated test frameworks with Selenium, Cypress, and PlayWrite. Strong knowledge of test-driven development practices and continuous integration.</p>
-            <div class="mt-3">
-              <span class="project-tag">Selenium</span>
-              <span class="project-tag">Cypress</span>
-              <span class="project-tag">PlayWrite</span>
-              <span class="project-tag">Katalon</span>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
-          <div class="skill-item">
-            <div class="skill-icon">
-              <i class="fas fa-clipboard-list"></i>
-            </div>
-            <h3 class="skill-title">Business Analysis</h3>
-            <p>Skilled in gathering and analyzing business requirements, creating user stories, and translating complex business needs into technical specifications that guide development teams.</p>
-            <div class="mt-3">
-              <span class="project-tag">Requirements Gathering</span>
-              <span class="project-tag">JIRA</span>
-              <span class="project-tag">User Stories</span>
-              <span class="project-tag">Figma</span>
-              <span class="project-tag">Draw.io</span>  
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
-          <div class="skill-item">
-            <div class="skill-icon">
-              <i class="fas fa-chart-line"></i>
-            </div>
-            <h3 class="skill-title">Test Strategy</h3>
-            <p>Experience in designing comprehensive test strategies, test plans, and test cases to ensure thorough coverage and risk-based testing for web and mobile applications.</p>
-            <div class="mt-3">
-              <span class="project-tag">Test Planning</span>
-              <span class="project-tag">Test Management</span>
-              <span class="project-tag">Risk Analysis</span>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="400">
-          <div class="skill-item">
-            <div class="skill-icon">
-              <i class="fas fa-database"></i>
-            </div>
-            <h3 class="skill-title">SQL & Database Testing</h3>
-            <p>Proficient in writing complex SQL queries for data validation, database testing, and creating test data to support testing scenarios and edge cases.</p>
-            <div class="mt-3">
-              <span class="project-tag">SQL</span>
-              <span class="project-tag">Oracle</span>
-              <span class="project-tag">MySQL</span>
-              <span class="project-tag">PostgreSQL</span>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="500">
-          <div class="skill-item">
-            <div class="skill-icon">
-              <i class="fas fa-mobile-alt"></i>
-            </div>
-            <h3 class="skill-title">Mobile Testing</h3>
-            <p>Experience in testing mobile applications across iOS and Android platforms, including manual testing and device compatibility testing.</p>
-            <div class="mt-3">
-              <span class="project-tag">Manual Test</span>
-              <span class="project-tag">Device Farms</span>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="600">
-          <div class="skill-item">
-            <div class="skill-icon">
-              <i class="fas fa-users"></i>
-            </div>
-            <h3 class="skill-title">Team Collaboration</h3>
-            <p>Strong communicator who bridges the gap between technical and non-technical stakeholders. Experienced in Agile methodologies and cross-functional team collaboration.</p>
-            <div class="mt-3">
-              <span class="project-tag">Agile</span>
-              <span class="project-tag">Scrum</span>
-              <span class="project-tag">Stakeholder Management</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects Section -->
-  <section id="projects" class="section-padding">
-    <div class="container">
-      <div class="section-heading text-center" data-aos="fade-up">
-        <h2>Featured Projects</h2>
-      </div>
-      <div class="row">
-        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
-          <div class="project-card">
-            <img src="https://drive.google.com/thumbnail?id=1ASiX4sz47DyFQfnHe2omF8lmhqSKcLic" alt="TMS Systems" class="project-img">
-            <div class="project-content">
-              <h4 class="project-title">TMS Systems</h4>
-              <p>QA testing for a major TMS Systems, reducing post-launch bugs by 87% compared to previous releases.</p>
-              <div class="mb-3">
-                <span class="project-tag">TSM</span>
-                <span class="project-tag">Selenium</span>
-                <span class="project-tag">API Testing</span>
-                <span class="project-tag">Database Testing</span>
-              </div>
-              <button class="btn btn-custom btn-sm" data-bs-toggle="modal" data-bs-target="#projectModal1">View Details</button>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
-          <div class="project-card">
-            <img src="https://cdn.pixabay.com/photo/2018/03/27/12/16/analytics-3265840_1280.jpg" alt="Financial Reporting System" class="project-img">
-            <div class="project-content">
-              <h4 class="project-title">Financial Reporting System</h4>
-              <p>Created comprehensive test strategy for a regulatory compliance reporting system, achieving 99.8% accuracy in data processing.</p>
-              <div class="mb-3">
-                <span class="project-tag">Financial</span>
-                <span class="project-tag">Database Testing</span>
-                <span class="project-tag">Compliance</span>
-                <span class="project-tag">Power BI</span>
-              </div>
-              <button class="btn btn-custom btn-sm" data-bs-toggle="modal" data-bs-target="#projectModal2">View Details</button>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
-          <div class="project-card">
-            <img src="https://drive.google.com/thumbnail?id=18382ZyausvCDfleygrV8PYhCDrfXgnLL" alt="Warehouse & Warranty Portal" class="project-img">
-            <div class="project-content">
-              <h4 class="project-title">Warehouse & Warranty Portal</h4>
-              <p>Gathered requirements and led testing for a Warehouse & Warranty portal, improving user experience scores by 72%.</p>
-              <div class="mb-3">
-                <span class="project-tag">Warehouse & Warranty</span>
-                <span class="project-tag">Workflow Testing</span>
-                <span class="project-tag">UI/UX Testing</span>
-              </div>
-              <button class="btn btn-custom btn-sm" data-bs-toggle="modal" data-bs-target="#projectModal3">View Details</button>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
-          <div class="project-card">
-            <img src="https://cdn.pixabay.com/photo/2016/12/19/08/39/mobile-phone-1917737_1280.jpg" alt="Mobile Banking App" class="project-img">
-            <div class="project-content">
-              <h4 class="project-title">Mobile Tan Tam App</h4>
-              <p>Managed end-to-end testing of a mobile Tan Tam application across iOS and Android, focusing on security and performance.</p>
-              <div class="mb-3">
-                <span class="project-tag">Mobile</span>
-                <span class="project-tag">Manual Testing</span>
-                <span class="project-tag">UI-UX Testing</span>
-              </div>
-              <button class="btn btn-custom btn-sm" data-bs-toggle="modal" data-bs-target="#projectModal4">View Details</button>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
-          <div class="project-card">
-            <img src="https://cdn.pixabay.com/photo/2019/09/22/16/20/backend-4496461_1280.png" alt="API Integration Platform" class="project-img">
-            <div class="project-content">
-              <h4 class="project-title">API Integration Platform</h4>
-              <p>Developed automated API testing framework for a multi-partner integration platform, reducing testing cycle time by 65%.</p>
-              <div class="mb-3">
-                <span class="project-tag">API</span>
-                <span class="project-tag">Postman</span>
-              </div>
-              <button class="btn btn-custom btn-sm" data-bs-toggle="modal" data-bs-target="#projectModal5">View Details</button>
-            </div>
-          </div>
-        </div>
-<!--         <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
-          <div class="project-card">
-            <img src="https://cdn.pixabay.com/photo/2018/06/08/00/48/developer-3461405_1280.png" alt="DevOps Automation Pipeline" class="project-img">
-            <div class="project-content">
-              <h4 class="project-title">DevOps Automation Pipeline</h4>
-              <p>Created requirements and test strategy, improving deployment reliability and reducing time-to-market.</p>
-              <div class="mb-3">
-                <span class="project-tag">DevOps</span>
-                <span class="project-tag">Jenkins</span>
-                <span class="project-tag">Test Automation</span>
-              </div>
-              <button class="btn btn-custom btn-sm" data-bs-toggle="modal" data-bs-target="#projectModal6">View Details</button>
-            </div>
-          </div>
-        </div> -->
-      </div>
-    </div>
-  </section>
-
-  <!-- Experience Section -->
-  <section id="experience" class="section-padding bg-light-section">
-    <div class="container">
-      <div class="section-heading text-center" data-aos="fade-up">
-        <h2>Work Experience</h2>
-      </div>
-      <div class="timeline">
-        <div class="timeline-item" data-aos="fade-right">
-          <div class="timeline-content">
-            <span class="timeline-date">06/2025 - 08/2025</span>
-            <h4 class="timeline-title">IT Business Analyst</h4>
-            <p class="timeline-company">Global Retail Solutions</p>
-            <ul>
-              <li>Use Figma to create a wireframe.</li>
-              <li>Create documentation outlining the back office and end user BRD and FRS functionalities.</li>
-              <li>Collaborate with stakeholders to define needs and resolve problems.</li>
-              <li>To finish the project on time, collaborate with the tester and follow up with the developer and PM.</li>
-              <li>Gathered and documented business requirements for e-commerce platform enhancements</li>
-              <li>Created detailed user stories and acceptance criteria for development teams</li>
-              <li>Conducted user acceptance testing and collected feedback for product improvements</li>
-              <li>Served as liaison between technical teams and business stakeholders</li>
-            </ul>
-          </div>
-          <div class="timeline-dot"></div>
-        </div>
-        <div class="timeline-item" data-aos="fade-left">
-          <div class="timeline-content">
-            <span class="timeline-date">2021 - 2023</span>
-            <h4 class="timeline-title">QA Engineer</h4>
-            <p class="timeline-company">TMS Systems And Warehouse & Warranty Systems</p>
-            <ul>
-              <li>Performed manual and automated testing for TSM applications</li>
-              <li>Developed and executed test plans for major product releases</li>
-              <li>Collaborated with business stakeholders to clarify requirements and document use cases</li>
-              <li>Identified and tracked defects through resolution, maintaining 98% on-time delivery</li>
-            </ul>
-          </div>
-          <div class="timeline-dot"></div>
-        </div>
-<!--         <div class="timeline-item" data-aos="fade-right">
-          <div class="timeline-content">
-            <span class="timeline-date">2016 - 2018</span>
-            <h4 class="timeline-title">IT Business Analyst</h4>
-            <p class="timeline-company">Global Retail Solutions</p>
-            <ul>
-              <li>Gathered and documented business requirements for e-commerce platform enhancements</li>
-              <li>Created detailed user stories and acceptance criteria for development teams</li>
-              <li>Conducted user acceptance testing and collected feedback for product improvements</li>
-              <li>Served as liaison between technical teams and business stakeholders</li>
-            </ul>
-          </div>
-          <div class="timeline-dot"></div>
-        </div> -->
-<!--         <div class="timeline-item" data-aos="fade-left">
-          <div class="timeline-content">
-            <span class="timeline-date">2014 - 2016</span>
-            <h4 class="timeline-title">Junior QA Tester</h4>
-            <p class="timeline-company">Software Innovations Ltd</p>
-            <ul>
-              <li>Executed manual test cases for web and mobile applications</li>
-              <li>Documented and reported bugs in tracking system</li>
-              <li>Participated in daily stand-ups and sprint planning</li>
-              <li>Supported regression testing for bi-weekly releases</li>
-            </ul>
-          </div>
-          <div class="timeline-dot"></div>
-        </div> -->
-      </div>
-    </div>
-  </section>
-
-  <!-- Certifications Section -->
-  <section id="certifications" class="section-padding">
-    <div class="container">
-      <div class="section-heading text-center" data-aos="fade-up">
-        <h2>Certifications & Education</h2>
-      </div>
-      <div class="row">
-        <div class="col-lg-6" data-aos="fade-up">
-<!--           <div class="cert-item">
-            <div class="cert-icon">
-              <i class="fas fa-certificate"></i>
-            </div>
-            <div class="cert-info">
-              <h4 class="cert-title">ISTQB Certified Test Manager</h4>
-              <p class="cert-issuer">International Software Testing Qualifications Board</p>
-              <p class="cert-date">2020</p>
-            </div>
-          </div> -->
-<!--           <div class="cert-item">
-            <div class="cert-icon">
-              <i class="fas fa-certificate"></i>
-            </div>
-            <div class="cert-info">
-              <h4 class="cert-title">Certified Scrum Product Owner (CSPO)</h4>
-              <p class="cert-issuer">Scrum Alliance</p>
-              <p class="cert-date">2019</p>
-            </div>
-          </div> -->
-          <div class="cert-item">
-            <div class="cert-icon">
-              <i class="fas fa-certificate"></i>
-            </div>
-            <div class="cert-info">
-              <h4 class="cert-title">TOEIC Certified</h4>
-              <p class="cert-issuer">575 Point</p>
-              <p class="cert-date">2024</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-<!--           <div class="cert-item">
-            <div class="cert-icon">
-              <i class="fas fa-graduation-cap"></i>
-            </div>
-            <div class="cert-info">
-              <h4 class="cert-title">Master of Science, Information Technology</h4>
-              <p class="cert-issuer">University of Technology</p>
-              <p class="cert-date">2024</p>
-            </div>
-          </div> -->
-          <div class="cert-item">
-            <div class="cert-icon">
-              <i class="fas fa-graduation-cap"></i>
-            </div>
-            <div class="cert-info">
-              <h4 class="cert-title">Bachelor of Information Technology, Software Engineering</h4>
-              <p class="cert-issuer">Sai Gon University</p>
-              <p class="cert-date">2024</p>
-            </div>
-          </div>
-<!--           <div class="cert-item">
-            <div class="cert-icon">
-              <i class="fas fa-certificate"></i>
-            </div>
-            <div class="cert-info">
-              <h4 class="cert-title">Selenium WebDriver with Java</h4>
-              <p class="cert-issuer">Test Automation University</p>
-              <p class="cert-date">2018</p>
-            </div>
-          </div> -->
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact" class="section-padding bg-light-section">
-    <div class="container">
-      <div class="section-heading text-center" data-aos="fade-up">
-        <h2>Get In Touch</h2>
-      </div>
-      <div class="row">
-        <div class="col-lg-6" data-aos="fade-up">
-          <div class="contact-form-container">
-            <form id="contactForm">
-              <div class="mb-3">
-                <label for="name" class="form-label">Your Name</label>
-                <input type="text" class="form-control" id="name" name="Name" placeholder="Enter your name" required>
-              </div>
-              <div class="mb-3">
-                <label for="email" class="form-label">Email Address</label>
-                <input type="email" class="form-control" id="email" name="Email" placeholder="Enter your email" required>
-              </div>
-              <div class="mb-3">
-                <label for="subject" class="form-label">Subject</label>
-                <input type="text" class="form-control" id="subject" name="Subject" placeholder="Enter subject">
-              </div>
-              <div class="mb-3">
-                <label for="message" class="form-label">Message</label>
-                <textarea class="form-control" id="message" name="Message" rows="5" placeholder="Enter your message" required></textarea>
-              </div>
-              <div class="d-flex justify-content-between align-items-center">
-                <button type="submit" class="btn btn-custom">Send Message</button>
-                <span class="draft-indicator" id="draftIndicator" style="display: none;">Draft saved</span>
-              </div>
-              <div id="formStatus" class="mt-3"></div>
-            </form>
-          </div>
-        </div>
-        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-          <div class="ps-lg-4">
-            <h3 class="mb-4">Let's discuss your project</h3>
-            <p class="mb-4">I'm interested in challenging projects that require a combination of technical testing expertise and business analysis skills. Whether you're looking for a consultant or a full-time team member, I'd love to hear from you.</p>
-            <div class="contact-info">
-              <div class="contact-info-item">
-                <div class="contact-icon">
-                  <i class="fas fa-map-marker-alt"></i>
-                </div>
-                <div>
-                  <h5>Location</h5>
-                  <p>District 7, Ho Chi Minh Cty</p>
-                </div>
-              </div>
-              <div class="contact-info-item">
-                <div class="contact-icon">
-                  <i class="fas fa-envelope"></i>
-                </div>
-                <div>
-                  <h5>Email</h5>
-                  <p>minhan24122018@gmail.com</p>
-                </div>
-              </div>
-              <div class="contact-info-item">
-                <div class="contact-icon">
-                  <i class="fas fa-phone-alt"></i>
-                </div>
-                <div>
-                  <h5>Phone</h5>
-                  <p>+84 898 434 962</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-4 mb-4 mb-lg-0">
-          <h5 class="footer-heading">About Me</h5>
-          <p>Experienced QA Engineer and IT Business Analyst with a passion for delivering high-quality software that meets business needs and exceeds user expectations.</p>
-          <div class="social-links mt-4">
-            <a href="javascript:void(0)" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://github.com/ISFLA5H" aria-label="GitHub"><i class="fab fa-github"></i></a>
-            <a href="javascript:void(0)" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-            <a href="mailto:minhan24122018@gmail.com" aria-label="Email"><i class="far fa-envelope"></i></a>
-          </div>
-        </div>
-        <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
-          <h5 class="footer-heading">Quick Links</h5>
-          <ul class="list-unstyled">
-            <li><a href="#hero" class="footer-link">Home</a></li>
-            <li><a href="#skills" class="footer-link">Skills</a></li>
-            <li><a href="#projects" class="footer-link">Projects</a></li>
-            <li><a href="#experience" class="footer-link">Experience</a></li>
-            <li><a href="#certifications" class="footer-link">Certifications</a></li>
-            <li><a href="#contact" class="footer-link">Contact</a></li>
-          </ul>
-        </div>
-        <div class="col-lg-4 col-md-6">
-          <h5 class="footer-heading">Customize</h5>
-          <p>Choose your preferred theme and font:</p>
-          <div class="theme-switcher mb-3">
-            <button id="modernTheme" class="theme-btn active">Modern Theme</button>
-            <button id="professionalTheme" class="theme-btn">Professional Theme</button>
-          </div>
-          <div class="theme-switcher">
-            <button id="sansFont" class="font-btn active">Sans-serif Font</button>
-            <button id="serifFont" class="font-btn">Serif Font</button>
-          </div>
-        </div>
-      </div>
-      <div class="footer-bottom text-center">
-        <p class="mb-0">&copy; <span id="year"></span> Sarah Chen. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Back to Top Button -->
-  <a href="#" class="back-to-top" id="backToTop" aria-label="Back to top">
-    <i class="fas fa-arrow-up"></i>
-  </a>
-
-  <!-- Project Modals -->
-  <div class="modal fade project-modal" id="projectModal1" tabindex="-1" aria-labelledby="projectModal1Label" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="projectModal1Label">TMS Systems</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <div class="row">
-            <div class="col-md-6 mb-4 mb-md-0">
-              <img src="https://drive.google.com/thumbnail?id=1ASiX4sz47DyFQfnHe2omF8lmhqSKcLic" alt="TMS Systems" class="img-fluid rounded">
-            </div>
-            <div class="col-md-6">
-              <h5>Project Overview</h5>
-              <p>Led the QA effort for a major TMS Systems from a legacy system to a modern microservices architecture.</p>
-              
-              <h5 class="mt-4">Responsibilities</h5>
-              <ul>
-                <li>Developed comprehensive test strategy covering functional, non-functional, and API testing</li>
-                <li>Created automated test suite using Selenium and RestAssured for API testing</li>
-                <li>Coordinated with business stakeholders to define acceptance criteria</li>
-                <li>Managed defect triage process and coordinated fix verification</li>
-              </ul>
-              
-              <h5 class="mt-4">Technologies Used</h5>
-              <div>
-                <span class="project-tag">Selenium</span>
-                <span class="project-tag">Trello</span>
-                <span class="project-tag">Postman</span>
-                <span class="project-tag">Oracle Database</span>
-              </div>
-              
-              <h5 class="mt-4">Results</h5>
-              <p>Reduced post-launch bugs by 87% compared to previous releases. The automated test suite achieved 92% test coverage and reduced regression testing time from 2 weeks to 3 days.</p>
-            </div>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        </div>
-      </div>
-    </div>
+<nav><div class="wrap"><a href="#skills">Skills</a><a href="#agent">AI Agent Tester</a><a href="#work">Experience</a><a href="#contact">Contact</a></div><div id="bar"></div></nav>
+<main class="wrap">
+<section class="hero">
+  <div>
+    <h1>Hàng Minh An</h1>
+    <p class="role" aria-label="QA Engineer, Test Automation, AI-Assisted Testing"><span id="type">QA Engineer</span></p>
+    <p class="lead">Over 4 years testing complex enterprise systems: transportation management, warehouse and warranty, Apple-integrated portals and Japan-based web platforms. I build maintainable automation and use local AI to make QA faster.</p>
+    <a class="btn" href="#contact">Get in touch</a><a class="btn alt" href="#work">See my experience</a>
   </div>
-
-  <div class="modal fade project-modal" id="projectModal2" tabindex="-1" aria-labelledby="projectModal2Label" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="projectModal2Label">Financial Reporting System</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <div class="row">
-            <div class="col-md-6 mb-4 mb-md-0">
-              <img src="https://cdn.pixabay.com/photo/2018/03/27/12/16/analytics-3265840_1280.jpg" alt="Financial Reporting System" class="img-fluid rounded">
-            </div>
-            <div class="col-md-6">
-              <h5>Project Overview</h5>
-              <p>Created a comprehensive test strategy for a regulatory compliance reporting system used by financial institutions for government reporting.</p>
-              
-              <h5 class="mt-4">Responsibilities</h5>
-              <ul>
-                <li>Designed test approach focusing on data accuracy and regulatory compliance</li>
-                <li>Developed SQL test scripts for data verification and reconciliation</li>
-                <li>Created detailed test scenarios for complex financial calculations</li>
-                <li>Collaborated with compliance team to ensure regulatory requirements were met</li>
-              </ul>
-              
-              <h5 class="mt-4">Technologies Used</h5>
-              <div>
-                <span class="project-tag">SQL</span>
-                <span class="project-tag">Oracle DB</span>
-                <span class="project-tag">PowerBI</span>
-              </div>
-              
-              <h5 class="mt-4">Results</h5>
-              <p>Achieved 99.8% accuracy in data processing and reporting. The system passed regulatory audit with zero compliance findings, saving the organization potential regulatory fines.</p>
-            </div>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        </div>
-      </div>
-    </div>
+  <div class="run" id="run">
+    <header><span>minh-an.spec.ts</span><span id="count">0 passed</span></header>
+    <ul id="log"></ul>
+    <div class="meter"><i id="meter"></i></div>
+    <button class="btn alt" id="again">Run again</button>
   </div>
+</section>
 
-  <div class="modal fade project-modal" id="projectModal3" tabindex="-1" aria-labelledby="projectModal3Label" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="projectModal3Label">Warehouse & Warranty Portal</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <div class="row">
-            <div class="col-md-6 mb-4 mb-md-0">
-              <img src="https://drive.google.com/thumbnail?id=18382ZyausvCDfleygrV8PYhCDrfXgnLL" alt="Warehouse & Warranty Portal" class="img-fluid rounded">
-            </div>
-            <div class="col-md-6">
-              <h5>Project Overview</h5>
-              <p>Gathered requirements and led testing for a Warehouse & Warranty portal allowing patients to access medical records, schedule appointments, and communicate with providers.</p>
-              
-              <h5 class="mt-4">Responsibilities</h5>
-              <ul>
-                <li>Facilitated requirements gathering workshops with Warranty providers and user</li>
-                <li>Created user stories and acceptance criteria for development team</li>
-                <li>Led security and compliance testing efforts</li>
-                <li>Conducted usability testing with focus groups</li>
-              </ul>
-              
-              <h5 class="mt-4">Technologies Used</h5>
-              <div>
-                <span class="project-tag">Trello</span>
-                <span class="project-tag">Postman</span>
-                <span class="project-tag">Oracle DB</span>
-                <span class="project-tag">Mongo DB</span>
-              </div>
-              
-              <h5 class="mt-4">Results</h5>
-              <p>Improved user experience scores by 42% over previous portal. Reduced call center volume by 35% as user could self-serve through the portal.</p>
-            </div>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        </div>
-      </div>
-    </div>
+<div class="stats">
+  <div><b><span data-n="4">4</span>+</b>years of QA experience</div>
+  <div><b data-n="4">4</b>automation frameworks</div>
+  <div><b data-n="3">3</b>database systems</div>
+</div>
+
+<section id="skills" class="reveal">
+  <h2>Skills and knowledge</h2>
+  <div class="tabs" id="tabs"></div>
+  <div class="tags" id="tags"></div>
+</section>
+
+<section id="agent" class="reveal">
+  <h2>AI Agent Tester</h2>
+  <p class="lead">A personal R&amp;D project that I researched, built and self-validated, running a local LLM with Ollama and Collibri. Select a step to see what it does.</p><br>
+  <div class="flow" id="flow"></div>
+  <p id="detail" aria-live="polite"></p>
+</section>
+
+<section id="work" class="reveal">
+  <h2>Experience</h2>
+  <article class="job">
+    <div><h3>THK Holdings Vietnam</h3><p class="when">Aug 2025 to present<br>QA Engineer</p></div>
+    <ul>
+      <li>Test Japan-based web service platforms, cloning and analyzing source code to understand backend logic and clarify requirements with the Japanese team.</li>
+      <li>Write test plans and high-coverage test cases (RTM, EP, BVA, decision tables, state transition), then run functional and exploratory testing.</li>
+      <li>Maintain CodeceptJS end-to-end suites and run them on AWS.</li>
+      <li>Track defects on Backlog and verify fixes with Japanese developers.</li>
+    </ul>
+  </article>
+  <article class="job">
+    <div><h3>Banking Đông Á and other companies</h3><p class="when">Nov 2024 to Jul 2025<br>QA Tester, contract</p></div>
+    <ul><li>Functional, regression and system testing for banking applications and other business systems.</li></ul>
+  </article>
+  <article class="job">
+    <div><h3>Mobile World Group (MWG)</h3><p class="when">Aug 2021 to Mar 2024<br>QA Engineer</p></div>
+    <ul>
+      <li>Covered the Transportation Management System, Warehouse and Warranty Portal, and Topcare (integrated with Apple API).</li>
+      <li>Reviewed PRDs and clarified workflows and data structures with analysts and developers.</li>
+      <li>Ran integration, system, acceptance, regression, API and database testing in Scrum.</li>
+      <li>Designed test architecture and automation with Robot Framework and Playwright.</li>
+      <li>Joined code reviews to speed up backend fixes and reduce risk.</li>
+    </ul>
+  </article>
+</section>
+
+<section class="two reveal">
+  <div><h2>Education</h2><h3>Sai Gon University</h3><p>Bachelor of Software Engineering, 2017 to 2024</p></div>
+  <div><h2>Language</h2><h3>English</h3><p>TOEIC 575 (2023)</p></div>
+</section>
+</main>
+<footer id="contact"><div class="wrap">
+  <h2>Let’s talk about quality</h2>
+  <p>Ho Chi Minh City, Vietnam<br><a href="tel:+84898434962">(+84) 898 434 962</a><br><a href="mailto:hangminhan12@gmail.com">hangminhan12@gmail.com</a></p>
+  <button class="btn" id="copy">Copy email</button>
+</div></footer>
+<script>
+const $=id=>document.getElementById(id), calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Typing effect
+const roles=['QA Engineer','Test Automation','AI-Assisted Testing'];let r=0,c=roles[0].length,d=-1;
+function type(){const w=roles[r];c+=d;$('type').textContent=w.slice(0,c)||'\u00a0';let t=d>0?80:40;
+ if(c===w.length){d=-1;t=1600}else if(!c){d=1;r=(r+1)%3}setTimeout(type,t)}
+if(!calm)setTimeout(type,1600);
+// Test run
+const tests=['Automation with Playwright and CodeceptJS','API testing: REST and GraphQL','SQL data validation and integrity','Mobile testing on iOS and Android','Agile delivery with Japanese teams','AI-assisted test case generation'];
+let timer;
+function run(){clearInterval(timer);$('log').innerHTML='';$('meter').style.width=0;$('count').textContent='Running';let i=0;
+ timer=setInterval(()=>{const li=document.createElement('li');li.textContent=tests[i++];$('log').append(li);
+ $('meter').style.width=i/tests.length*100+'%';$('count').textContent=i+' passed';if(i===tests.length)clearInterval(timer)},calm?0:550)}
+$('again').onclick=run;run();
+// Skills
+const skills={'Automation':['Playwright','CodeceptJS','Cypress','Robot Framework','Page Object Model','Data-driven testing','API automation','Script design and maintenance'],
+'API and database':['Postman','Swagger','REST','GraphQL','XML','Oracle','MySQL','SQL Server','Complex SQL and stored procedures','Indexing','Data integrity testing'],
+'Mobile':['iOS and Android manual testing','Functional and UI/UX','Compatibility','Interrupt testing','Real devices and emulators'],
+'Methods':['Agile/Scrum','RTM','Equivalence partitioning','Boundary value analysis','Decision tables','State transition','Exploratory','Integration and system','Regression','Acceptance'],
+'Tools and code':['TypeScript','JavaScript','Python','PHP','AWS test environments','Docker (learning)','Git','Trello','Backlog']};
+for(const [g,list] of Object.entries(skills))for(const s of list){const e=document.createElement('span');e.textContent=s;e.dataset.g=g;$('tags').append(e)}
+function group(name,items,pick){items.forEach((label,i)=>{const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',i===0);
+ b.onclick=()=>{[...$(name).children].forEach(x=>x.setAttribute('aria-pressed',x===b));pick(i,label)};$(name).append(b)})}
+group('tabs',['All',...Object.keys(skills)],(i,g)=>[...$('tags').children].forEach(e=>e.classList.toggle('off',i>0&&e.dataset.g!==g)));
+// Agent flow
+const steps=[['Translate','Translates between Japanese and Vietnamese.'],['Learn the project','Absorbs project knowledge automatically.'],['Query requirements','Answers smart questions about the requirements.'],['Build the matrix','Generates the Requirement Traceability Matrix.'],['Create test cases','Creates test cases automatically to streamline the QA workflow.']];
+group('flow',steps.map(s=>s[0]),i=>$('detail').textContent=steps[i][1]);$('detail').textContent=steps[0][1];
+// Scroll effects
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=scrollY/(h.scrollHeight-innerHeight)*100+'%'},{passive:true});
+// Count up
+if(!calm)document.querySelectorAll('[data-n]').forEach(e=>{let n=0;const t=setInterval(()=>{e.textContent=++n;if(n>=e.dataset.n)clearInterval(t)},250)});
+// Card tilt
+const card=$('run');if(!calm){card.onmousemove=e=>{const b=card.getBoundingClientRect();card.style.transform=`perspective(900px) rotateY(${(e.clientX-b.left-b.width/2)/60}deg) rotateX(${(b.top+b.height/2-e.clientY)/60}deg)`};card.onmouseleave=()=>card.style.transform=''}
+// Copy email
+$('copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText('hangminhan12@gmail.com');b.textContent='Email copied'}catch{b.textContent='Select the address above to copy'}};
+</script>
+</body>
+</html><!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hàng Minh An (Hang Minh An) | QA Engineer in Ho Chi Minh City</title>
+<meta name="description" content="Portfolio of Hàng Minh An (Hang Minh An), QA Engineer in Ho Chi Minh City with 4+ years in test automation, Playwright, CodeceptJS, API testing and AI-assisted testing.">
+<meta name="author" content="Hàng Minh An">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Hàng Minh An (Hang Minh An) | QA Engineer in Ho Chi Minh City">
+<meta property="og:description" content="Portfolio of Hàng Minh An (Hang Minh An), QA Engineer in Ho Chi Minh City with 4+ years in test automation, Playwright, CodeceptJS, API testing and AI-assisted testing.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Hàng Minh An","alternateName":"Hang Minh An","jobTitle":"QA Engineer","email":"mailto:hangminhan12@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Ho Chi Minh City","addressCountry":"VN"},"alumniOf":"Sai Gon University","worksFor":{"@type":"Organization","name":"THK Holdings Vietnam"},"knowsAbout":["Software testing","Test automation","Playwright","CodeceptJS","Cypress","Robot Framework","API testing","SQL","AI-assisted testing"]}}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5fa;--card:#fff;--ink:#101d36;--mute:#50607c;--line:#d5ddea;--blue:#2449d8;--on:#fff;--pass:#0f7a55;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1526;--card:#16213a;--ink:#e8eefb;--mute:#a2b0cc;--line:#2a3857;--blue:#8aa4ff;--on:#0d1526;--pass:#4fd6a2;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1526;--card:#16213a;--ink:#e8eefb;--mute:#a2b0cc;--line:#2a3857;--blue:#8aa4ff;--on:#0d1526;--pass:#4fd6a2;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.65 'Instrument Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1}
+h1{font-size:clamp(2.8rem,8vw,5.4rem);font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:24px}
+h3{font-size:1.25rem;margin-bottom:4px}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;padding-block:14px}
+nav a{color:var(--ink);text-decoration:none;font-weight:600}
+nav a:hover{color:var(--blue)}
+#bar{height:3px;background:var(--pass);width:0}
+section{padding-block:64px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.role{font-size:1.3rem;margin:18px 0 12px;color:var(--blue);font-weight:600;min-height:2.2em}
+.lead{color:var(--mute);max-width:56ch}
+.btn{display:inline-block;margin:22px 10px 0 0;padding:11px 22px;border-radius:8px;border:2px solid var(--blue);background:var(--blue);color:var(--on);font:600 1rem 'Instrument Sans',sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.alt{background:none;color:var(--blue)}
+.run{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 24px 60px -30px var(--blue);transition:transform .15s}
+.run header{display:flex;justify-content:space-between;font-weight:600;margin-bottom:10px}
+.run ul{list-style:none;min-height:220px}
+.run li{padding:7px 0;border-top:1px solid var(--line);animation:in .4s}
+.run li::before{content:"✓";color:var(--pass);font-weight:800;margin-right:10px}
+.meter{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:12px}
+.meter i{display:block;height:100%;width:0;background:var(--pass);transition:width .4s}
+@keyframes in{from{opacity:0;transform:translateX(-14px)}}
+.stats{display:flex;flex-wrap:wrap;gap:16px 48px;border-block:1px solid var(--line);padding-block:24px}
+.stats b{display:block;font:800 2.4rem 'Bricolage Grotesque',sans-serif;color:var(--blue)}
+.tabs,.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:30px;padding:7px 16px;font:inherit;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.tags{margin-top:22px}
+.tags span{padding:10px 16px;background:var(--card);border:1px solid var(--line);border-radius:8px;transition:opacity .3s,transform .3s,border-color .3s}
+.tags span.off{opacity:.22;transform:scale(.93)}
+.tags span:hover{border-color:var(--blue);transform:translateY(-3px)}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.flow button{border:0;border-top:5px solid var(--line);background:var(--card);color:var(--ink);padding:16px 10px;font:600 .95rem 'Instrument Sans',sans-serif;cursor:pointer;transition:border-color .3s,transform .3s}
+.flow button[aria-pressed=true]{border-color:var(--pass);transform:translateY(-6px)}
+#detail{margin-top:20px;font-size:1.1rem;min-height:3.4em}
+.job{display:grid;grid-template-columns:230px 1fr;gap:24px;padding:28px 0;border-top:1px solid var(--line)}
+.job ul{padding-left:18px;margin-top:10px}
+.job li{margin-bottom:8px}
+.when{color:var(--mute);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}
+.reveal.show{opacity:1;transform:none}
+footer{padding-block:64px;text-align:center;border-top:1px solid var(--line)}
+@media(max-width:760px){.hero,.job,.two{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.job{gap:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="#skills">Skills</a><a href="#agent">AI Agent Tester</a><a href="#work">Experience</a><a href="#contact">Contact</a></div><div id="bar"></div></nav>
+<main class="wrap">
+<section class="hero">
+  <div>
+    <h1>Hàng Minh An</h1>
+    <p class="role" aria-label="QA Engineer, Test Automation, AI-Assisted Testing"><span id="type">QA Engineer</span></p>
+    <p class="lead">Over 4 years testing complex enterprise systems: transportation management, warehouse and warranty, Apple-integrated portals and Japan-based web platforms. I build maintainable automation and use local AI to make QA faster.</p>
+    <a class="btn" href="#contact">Get in touch</a><a class="btn alt" href="#work">See my experience</a>
   </div>
-
-  <div class="modal fade project-modal" id="projectModal4" tabindex="-1" aria-labelledby="projectModal4Label" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="projectModal4Label">Tan Tam App</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <div class="row">
-            <div class="col-md-6 mb-4 mb-md-0">
-              <img src="https://cdn.pixabay.com/photo/2016/12/19/08/39/mobile-phone-1917737_1280.jpg" alt="Mobile Tan Tam App" class="img-fluid rounded">
-            </div>
-            <div class="col-md-6">
-              <h5>Project Overview</h5>
-              <p>Managed end-to-end testing of a mobile Tan Tam application across iOS and Android platforms, focusing on security features and performance optimization.</p>
-              
-              <h5 class="mt-4">Responsibilities</h5>
-              <ul>
-                <li>Designed test strategy covering both platforms and multiple device types</li>
-                <li>Built Appium automation framework for cross-platform testing</li>
-                <li>Implemented security testing focusing on authentication and data encryption</li>
-              </ul>
-              
-              <h5 class="mt-4">Technologies Used</h5>
-              <div>
-                <span class="project-tag">Trello</span>
-                <span class="project-tag">BrowserStack</span>
-                <span class="project-tag">Charles Proxy</span>
-                <span class="project-tag">OWASP Mobile Top 10</span>
-              </div>
-              
-              <h5 class="mt-4">Results</h5>
-              <p>Achieved 99.7% app stability across 42 device/OS combinations. Identified and helped resolve critical security vulnerabilities before launch. Reduced app loading time by 40%.</p>
-            </div>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        </div>
-      </div>
-    </div>
+  <div class="run" id="run">
+    <header><span>minh-an.spec.ts</span><span id="count">0 passed</span></header>
+    <ul id="log"></ul>
+    <div class="meter"><i id="meter"></i></div>
+    <button class="btn alt" id="again">Run again</button>
   </div>
+</section>
 
-  <div class="modal fade project-modal" id="projectModal5" tabindex="-1" aria-labelledby="projectModal5Label" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="projectModal5Label">API Integration Platform</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <div class="row">
-            <div class="col-md-6 mb-4 mb-md-0">
-              <img src="https://cdn.pixabay.com/photo/2019/09/22/16/20/backend-4496461_1280.png" alt="API Integration Platform" class="img-fluid rounded">
-            </div>
-            <div class="col-md-6">
-              <h5>Project Overview</h5>
-              <p>Developed an automated API testing framework for a multi-partner integration platform that connects with over 50 third-party services.</p>
-              
-              <h5 class="mt-4">Responsibilities</h5>
-              <ul>
-                <li>Designed API test architecture and implemented contract testing</li>
-                <li>Created mock services for third-party API testing</li>
-                <li>Implemented data validation and error handling test scenarios</li>
-              </ul>
-              
-              <h5 class="mt-4">Technologies Used</h5>
-              <div>
-                <span class="project-tag">Postman</span>
-                <span class="project-tag">Swagger</span>
-              </div>
-              
-              <h5 class="mt-4">Results</h5>
-              <p>Reduced testing cycle time by 65%. Increased API test coverage from 45% to 92%. Implemented early detection of integration issues, preventing 20+ potential production outages.</p>
-            </div>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="stats">
+  <div><b><span data-n="4">4</span>+</b>years of QA experience</div>
+  <div><b data-n="4">4</b>automation frameworks</div>
+  <div><b data-n="3">3</b>database systems</div>
+</div>
 
-  <div class="modal fade project-modal" id="projectModal6" tabindex="-1" aria-labelledby="projectModal6Label" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="projectModal6Label">DevOps Automation Pipeline</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <div class="row">
-            <div class="col-md-6 mb-4 mb-md-0">
-              <img src="https://cdn.pixabay.com/photo/2018/06/08/00/48/developer-3461405_1280.png" alt="DevOps Automation Pipeline" class="img-fluid rounded">
-            </div>
-            <div class="col-md-6">
-              <h5>Project Overview</h5>
-              <p>Created requirements and test strategy, improving deployment reliability and reducing time-to-market.</p>
-              
-              <h5 class="mt-4">Responsibilities</h5>
-              <ul>
-                <li>Gathered requirements from development, operations, and security teams</li>
-                <li>Designed testing approach for pipeline validation</li>
-                <li>Implemented automated quality gates within the pipeline</li>
-                <li>Created dashboards for deployment health metrics</li>
-              </ul>
-              
-              <h5 class="mt-4">Technologies Used</h5>
-              <div>
-                <span class="project-tag">Jenkins</span>
-                <span class="project-tag">Docker</span>
-                <span class="project-tag">SonarQube</span>
-                <span class="project-tag">Artifactory</span>
-                <span class="project-tag">Grafana</span>
-              </div>
-              
-              <h5 class="mt-4">Results</h5>
-              <p>Reduced deployment time from 2 days to 2 hours. Decreased deployment failures by 78%. Improved mean time to recovery from 4 hours to 30 minutes. Increased deployment frequency from bi-weekly to daily.</p>
-            </div>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        </div>
-      </div>
-    </div>
-  </div>
+<section id="skills" class="reveal">
+  <h2>Skills and knowledge</h2>
+  <div class="tabs" id="tabs"></div>
+  <div class="tags" id="tags"></div>
+</section>
 
-  <!-- Scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-  <script id="app-script">
-    // Initialize AOS animations
-    document.addEventListener('DOMContentLoaded', function() {
-      AOS.init({
-        duration: 800,
-        easing: 'ease-in-out',
-        once: true
-      });
+<section id="agent" class="reveal">
+  <h2>AI Agent Tester</h2>
+  <p class="lead">A personal R&amp;D project that I researched, built and self-validated, running a local LLM with Ollama and Collibri. Select a step to see what it does.</p><br>
+  <div class="flow" id="flow"></div>
+  <p id="detail" aria-live="polite"></p>
+</section>
 
-      // Lấy thẻ span có id là "year"
-      const currentYearSpan = document.getElementById('year');
+<section id="work" class="reveal">
+  <h2>Experience</h2>
+  <article class="job">
+    <div><h3>THK Holdings Vietnam</h3><p class="when">Aug 2025 to present<br>QA Engineer</p></div>
+    <ul>
+      <li>Test Japan-based web service platforms, cloning and analyzing source code to understand backend logic and clarify requirements with the Japanese team.</li>
+      <li>Write test plans and high-coverage test cases (RTM, EP, BVA, decision tables, state transition), then run functional and exploratory testing.</li>
+      <li>Maintain CodeceptJS end-to-end suites and run them on AWS.</li>
+      <li>Track defects on Backlog and verify fixes with Japanese developers.</li>
+    </ul>
+  </article>
+  <article class="job">
+    <div><h3>Banking Đông Á and other companies</h3><p class="when">Nov 2024 to Jul 2025<br>QA Tester, contract</p></div>
+    <ul><li>Functional, regression and system testing for banking applications and other business systems.</li></ul>
+  </article>
+  <article class="job">
+    <div><h3>Mobile World Group (MWG)</h3><p class="when">Aug 2021 to Mar 2024<br>QA Engineer</p></div>
+    <ul>
+      <li>Covered the Transportation Management System, Warehouse and Warranty Portal, and Topcare (integrated with Apple API).</li>
+      <li>Reviewed PRDs and clarified workflows and data structures with analysts and developers.</li>
+      <li>Ran integration, system, acceptance, regression, API and database testing in Scrum.</li>
+      <li>Designed test architecture and automation with Robot Framework and Playwright.</li>
+      <li>Joined code reviews to speed up backend fixes and reduce risk.</li>
+    </ul>
+  </article>
+</section>
 
-      // Tạo một đối tượng Date mới
-      const today = new Date();
-
-      // Lấy năm từ đối tượng Date
-      const year = today.getFullYear();
-
-      // Gán năm vào nội dung của thẻ span
-      currentYearSpan.textContent = year;
-      
-      // Navigation active state based on scroll position
-      const sections = document.querySelectorAll('section');
-      const navLinks = document.querySelectorAll('.nav-link');
-      
-      function updateNavigation() {
-        let currentSection = '';
-        
-        sections.forEach(section => {
-          const sectionTop = section.offsetTop - 100;
-          const sectionHeight = section.clientHeight;
-          if(window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
-            currentSection = section.getAttribute('id');
-          }
-        });
-        
-        navLinks.forEach(link => {
-          link.classList.remove('active');
-          if(link.getAttribute('href') === `#${currentSection}`) {
-            link.classList.add('active');
-          }
-        });
-      }
-      
-      window.addEventListener('scroll', updateNavigation);
-      
-      // Smooth scroll for anchor links
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-          e.preventDefault();
-          
-          const target = document.querySelector(this.getAttribute('href'));
-          if (target) {
-            window.scrollTo({
-              top: target.offsetTop - 80,
-              behavior: 'smooth'
-            });
-          }
-        });
-      });
-      
-      // Back to top button
-      const backToTop = document.getElementById('backToTop');
-      
-      window.addEventListener('scroll', function() {
-        if (window.scrollY > 300) {
-          backToTop.classList.add('visible');
-        } else {
-          backToTop.classList.remove('visible');
-        }
-      });
-      
-      backToTop.addEventListener('click', function(e) {
-        e.preventDefault();
-        window.scrollTo({
-          top: 0,
-          behavior: 'smooth'
-        });
-      });
-      
-      // Theme switcher
-      const modernThemeBtn = document.getElementById('modernTheme');
-      const professionalThemeBtn = document.getElementById('professionalTheme');
-      
-      modernThemeBtn.addEventListener('click', function() {
-        document.body.classList.remove('professional-theme');
-        modernThemeBtn.classList.add('active');
-        professionalThemeBtn.classList.remove('active');
-        localStorage.setItem('theme', 'modern');
-      });
-      
-      professionalThemeBtn.addEventListener('click', function() {
-        document.body.classList.add('professional-theme');
-        professionalThemeBtn.classList.add('active');
-        modernThemeBtn.classList.remove('active');
-        localStorage.setItem('theme', 'professional');
-      });
-      
-      // Font switcher
-      const sansFontBtn = document.getElementById('sansFont');
-      const serifFontBtn = document.getElementById('serifFont');
-      
-      sansFontBtn.addEventListener('click', function() {
-        document.body.classList.remove('serif-font');
-        sansFontBtn.classList.add('active');
-        serifFontBtn.classList.remove('active');
-        localStorage.setItem('font', 'sans');
-      });
-      
-      serifFontBtn.addEventListener('click', function() {
-        document.body.classList.add('serif-font');
-        serifFontBtn.classList.add('active');
-        sansFontBtn.classList.remove('active');
-        localStorage.setItem('font', 'serif');
-      });
-      
-      // Load saved preferences
-      const savedTheme = localStorage.getItem('theme');
-      const savedFont = localStorage.getItem('font');
-      
-      if (savedTheme === 'professional') {
-        document.body.classList.add('professional-theme');
-        professionalThemeBtn.classList.add('active');
-        modernThemeBtn.classList.remove('active');
-      }
-      
-      if (savedFont === 'serif') {
-        document.body.classList.add('serif-font');
-        serifFontBtn.classList.add('active');
-        sansFontBtn.classList.remove('active');
-      }
-      
-      // Contact form handling
-      const contactForm = document.getElementById('contactForm');
-      const formStatus = document.getElementById('formStatus');
-      const draftIndicator = document.getElementById('draftIndicator');
-      const scriptURL = "https://script.google.com/macros/s/AKfycbwziNLj2SxQWSfb0PSVizXTQ57c9LAsdiFR2JZA4nGuZahx4e7MgLmRFo82AwU7AVz5Cg/exec"
-      
-      // Auto-save draft to local storage
-      const formInputs = contactForm.querySelectorAll('input, textarea');
-      
-      formInputs.forEach(input => {
-        // Load saved values
-        const savedValue = localStorage.getItem(`contact_${input.id}`);
-        if (savedValue) {
-          input.value = savedValue;
-        }
-        
-        // Save on change
-        input.addEventListener('input', function() {
-          localStorage.setItem(`contact_${input.id}`, this.value);
-          showDraftSaved();
-        });
-      });
-      
-      function showDraftSaved() {
-        draftIndicator.style.display = 'inline';
-        setTimeout(() => {
-          draftIndicator.style.display = 'none';
-        }, 2000);
-      }
-      
-      // Form submission
-      contactForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        // const form = event.target;
-        const formData = new FormData(contactForm); // Tạo đối tượng FormData từ form
-        // // Lặp qua các cặp key-value trong FormData
-        // for (let [name, value] of formData.entries()) {
-        //   console.log(`${name}: ${value}`);
-        // }
-        
-        // Validate form
-        if (!validateForm()) {
-          return false;
-        }
-        
-        // Show loading spinner
-        formStatus.innerHTML = '<div class="d-flex justify-content-center"><div class="spinner-border" role="status"><span class="visually-hidden">Loading...</span></div></div>';
-        
-        // Simulate API call (for prototype)
-        setTimeout(() => {
-          fetch(scriptURL, { method: 'POST', body: formData}).then(response => {
-              // Kiểm tra response.ok để xem mã trạng thái HTTP có nằm trong khoảng 200-299 không
-              if (!response.ok) {
-                  // Nếu server trả về lỗi (ví dụ: 400, 500)
-                  throw new Error(`HTTP error! Status: ${response.status}`);
-              }
-              return response.json(); // Hoặc response.text() nếu script trả về text thuần
-          }).then(data => {
-              // Show success message
-              formStatus.innerHTML = '<div class="alert alert-success" role="alert">'+ data.response.message +'</div>';
-          }).catch(error => {
-              // Show error message
-              formStatus.innerHTML = '<div class="alert alert-error" role="alert">'+ data.response.message +'</div>';
-              console.error('Error during fetch operation:', error); // Lỗi "Failed to fetch" sẽ xuất hiện ở đây
-          });
-          
-          // Clear form and local storage
-          contactForm.reset();
-          formInputs.forEach(input => {
-            localStorage.removeItem(`contact_${input.id}`);
-          });
-        }, 2000);
-      });
-      
-      // Form validation
-      function validateForm() {
-        let isValid = true;
-        const name = document.getElementById('name');
-        const email = document.getElementById('email');
-        const message = document.getElementById('message');
-        
-        if (name.value.trim() === '') {
-          markInvalid(name, 'Name is required');
-          isValid = false;
-        } else {
-          markValid(name);
-        }
-        
-        if (email.value.trim() === '') {
-          markInvalid(email, 'Email is required');
-          isValid = false;
-        } else if (!isValidEmail(email.value)) {
-          markInvalid(email, 'Please enter a valid email address');
-          isValid = false;
-        } else {
-          markValid(email);
-        }
-        
-        if (message.value.trim() === '') {
-          markInvalid(message, 'Message is required');
-          isValid = false;
-        } else {
-          markValid(message);
-        }
-        
-        return isValid;
-      }
-      
-      function markInvalid(element, message) {
-        element.classList.add('is-invalid');
-        element.classList.remove('is-valid');
-        
-        let feedback = element.nextElementSibling;
-        if (!feedback || !feedback.classList.contains('invalid-feedback')) {
-          feedback = document.createElement('div');
-          feedback.classList.add('invalid-feedback');
-          element.parentNode.appendChild(feedback);
-        }
-        feedback.textContent = message;
-      }
-      
-      function markValid(element) {
-        element.classList.remove('is-invalid');
-        element.classList.add('is-valid');
-      }
-      
-      function isValidEmail(email) {
-        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        return re.test(email);
-      }
-    });
-  </script>
+<section class="two reveal">
+  <div><h2>Education</h2><h3>Sai Gon University</h3><p>Bachelor of Software Engineering, 2017 to 2024</p></div>
+  <div><h2>Language</h2><h3>English</h3><p>TOEIC 575 (2023)</p></div>
+</section>
+</main>
+<footer id="contact"><div class="wrap">
+  <h2>Let’s talk about quality</h2>
+  <p>Ho Chi Minh City, Vietnam<br><a href="tel:+84898434962">(+84) 898 434 962</a><br><a href="mailto:hangminhan12@gmail.com">hangminhan12@gmail.com</a></p>
+  <button class="btn" id="copy">Copy email</button>
+</div></footer>
+<script>
+const $=id=>document.getElementById(id), calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Typing effect
+const roles=['QA Engineer','Test Automation','AI-Assisted Testing'];let r=0,c=roles[0].length,d=-1;
+function type(){const w=roles[r];c+=d;$('type').textContent=w.slice(0,c)||'\u00a0';let t=d>0?80:40;
+ if(c===w.length){d=-1;t=1600}else if(!c){d=1;r=(r+1)%3}setTimeout(type,t)}
+if(!calm)setTimeout(type,1600);
+// Test run
+const tests=['Automation with Playwright and CodeceptJS','API testing: REST and GraphQL','SQL data validation and integrity','Mobile testing on iOS and Android','Agile delivery with Japanese teams','AI-assisted test case generation'];
+let timer;
+function run(){clearInterval(timer);$('log').innerHTML='';$('meter').style.width=0;$('count').textContent='Running';let i=0;
+ timer=setInterval(()=>{const li=document.createElement('li');li.textContent=tests[i++];$('log').append(li);
+ $('meter').style.width=i/tests.length*100+'%';$('count').textContent=i+' passed';if(i===tests.length)clearInterval(timer)},calm?0:550)}
+$('again').onclick=run;run();
+// Skills
+const skills={'Automation':['Playwright','CodeceptJS','Cypress','Robot Framework','Page Object Model','Data-driven testing','API automation','Script design and maintenance'],
+'API and database':['Postman','Swagger','REST','GraphQL','XML','Oracle','MySQL','SQL Server','Complex SQL and stored procedures','Indexing','Data integrity testing'],
+'Mobile':['iOS and Android manual testing','Functional and UI/UX','Compatibility','Interrupt testing','Real devices and emulators'],
+'Methods':['Agile/Scrum','RTM','Equivalence partitioning','Boundary value analysis','Decision tables','State transition','Exploratory','Integration and system','Regression','Acceptance'],
+'Tools and code':['TypeScript','JavaScript','Python','PHP','AWS test environments','Docker (learning)','Git','Trello','Backlog']};
+for(const [g,list] of Object.entries(skills))for(const s of list){const e=document.createElement('span');e.textContent=s;e.dataset.g=g;$('tags').append(e)}
+function group(name,items,pick){items.forEach((label,i)=>{const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',i===0);
+ b.onclick=()=>{[...$(name).children].forEach(x=>x.setAttribute('aria-pressed',x===b));pick(i,label)};$(name).append(b)})}
+group('tabs',['All',...Object.keys(skills)],(i,g)=>[...$('tags').children].forEach(e=>e.classList.toggle('off',i>0&&e.dataset.g!==g)));
+// Agent flow
+const steps=[['Translate','Translates between Japanese and Vietnamese.'],['Learn the project','Absorbs project knowledge automatically.'],['Query requirements','Answers smart questions about the requirements.'],['Build the matrix','Generates the Requirement Traceability Matrix.'],['Create test cases','Creates test cases automatically to streamline the QA workflow.']];
+group('flow',steps.map(s=>s[0]),i=>$('detail').textContent=steps[i][1]);$('detail').textContent=steps[0][1];
+// Scroll effects
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=scrollY/(h.scrollHeight-innerHeight)*100+'%'},{passive:true});
+// Count up
+if(!calm)document.querySelectorAll('[data-n]').forEach(e=>{let n=0;const t=setInterval(()=>{e.textContent=++n;if(n>=e.dataset.n)clearInterval(t)},250)});
+// Card tilt
+const card=$('run');if(!calm){card.onmousemove=e=>{const b=card.getBoundingClientRect();card.style.transform=`perspective(900px) rotateY(${(e.clientX-b.left-b.width/2)/60}deg) rotateX(${(b.top+b.height/2-e.clientY)/60}deg)`};card.onmouseleave=()=>card.style.transform=''}
+// Copy email
+$('copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText('hangminhan12@gmail.com');b.textContent='Email copied'}catch{b.textContent='Select the address above to copy'}};
+</script>
 </body>
 </html>
